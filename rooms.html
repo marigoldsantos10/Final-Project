@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rooms & Rates | Casa Alma - Malumpati Cold Spring</title>
+  <link rel="icon" href="assets/images/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header" data-page="rooms.html"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">Rooms & rates</span>
+        <h1>Find your room</h1>
+        <p class="lead mb-0">Five rooms across four types. Choose your dates to see live availability for each one.</p>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="container">
+        <form id="filter-form" novalidate aria-label="Filter rooms by dates">
+          <div class="field">
+            <label class="label" for="f-in">Check-in</label>
+            <input class="input" type="date" id="f-in">
+          </div>
+          <div class="field">
+            <label class="label" for="f-out">Check-out</label>
+            <input class="input" type="date" id="f-out">
+          </div>
+          <div class="field">
+            <label class="label" for="f-guests">Guests</label>
+            <select class="select" id="f-guests"></select>
+          </div>
+          <button class="btn btn-primary" type="submit"><i data-lucide="search"></i>Check</button>
+          <button class="btn btn-ghost" type="button" id="f-clear">Clear</button>
+        </form>
+      </div>
+    </div>
+
+    <section class="section-sm">
+      <div class="container">
+        <div id="avail-summary" class="mb-16" aria-live="polite"></div>
+        <div class="room-grid" id="room-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/pages/rooms.js"></script>
+</body>
+</html>

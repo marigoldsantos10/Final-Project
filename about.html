@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us & Directions | Casa Alma - Malumpati Cold Spring</title>
+  <link rel="icon" href="assets/images/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header" data-page="about.html"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">About us</span>
+        <h1>Casa Alma at Malumpati</h1>
+        <p class="lead mb-0">A five-room guesthouse beside one of Antique’s clearest cold springs. Here’s who we are, how to find us, and how this booking site works.</p>
+        <nav class="subnav" aria-label="About us">
+          <a href="about.html" aria-current="page">About us & directions</a>
+          <a href="history.html">History</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section">
+      <div class="container split">
+        <div class="split-media">
+          <img src="assets/images/place/overview-aerial.jpg" alt="Evening aerial view of the Casa Alma guesthouse, lit up with guests gathered on the balcony" loading="lazy">
+        </div>
+        <div>
+          <span class="eyebrow">Our story</span>
+          <h2>Built for slow days by the spring</h2>
+          <p class="lead">Casa Alma began as a quiet family getaway for the workers of Chase Grocery Stores, back when Malumpati had no electricity and few tourists. Today it’s a family-run guesthouse with five simple, spotless rooms.</p>
+          <p class="muted">Every room is air-conditioned with its own hot-and-cold shower, fresh linen and Wi-Fi. Couples choose the Deluxe, families the Family Room, and groups of friends love the Barkada Room’s loft bunks.</p>
+          <a class="btn btn-ghost mt-8" href="history.html"><i data-lucide="history"></i>Read our history</a>
+          <div class="stat-row">
+            <div><strong>5</strong><span class="muted small">rooms</span></div>
+            <div><strong id="ci">2:00 PM</strong><span class="muted small">check-in</span></div>
+            <div><strong id="co">12:00 NN</strong><span class="muted small">check-out</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Directions + map -->
+    <section class="section" id="directions" style="background: var(--surface); border-block: 1px solid var(--line);" aria-labelledby="dir-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Directions</span>
+          <h2 id="dir-title">Getting to Malumpati Cold Spring</h2>
+          <p class="lead mb-0">Malumpati is in the hills of Pandan, on the north-west tip of Panay. Most guests come through Caticlan or Kalibo.</p>
+        </div>
+
+        <div class="grid grid-2" style="align-items: start;">
+          <div>
+            <div class="card card-pad mb-16">
+              <div class="flex gap-12" style="align-items:flex-start">
+                <span class="highlight" style="padding:0"><span class="ico" style="margin:0"><i data-lucide="map-pin"></i></span></span>
+                <div>
+                  <h3 class="mb-8" style="font-size:1.1rem">Address</h3>
+                  <p class="mb-0" id="address">Brgy. Guia, Malumpati Cold Spring, Pandan, Antique, Philippines 5712</p>
+                  <div class="flex gap-8 wrap mt-16">
+                    <a class="btn btn-primary btn-sm" id="maps-link" target="_blank" rel="noopener"><i data-lucide="navigation"></i>Open in Google Maps</a>
+                    <button class="btn btn-ghost btn-sm" type="button" id="copy-address"><i data-lucide="copy"></i>Copy address</button>
+                  </div>
+                  <div class="mt-16" id="fb-about"></div>
+                </div>
+              </div>
+            </div>
+
+            <ol class="steps-list">
+              <li><div><strong>From Caticlan (Boracay gateway)</strong><br><span class="muted">Take a van or bus heading south toward Pandan along the national highway. Roughly 1 hour.</span></div></li>
+              <li><div><strong>From Kalibo International Airport</strong><br><span class="muted">Ride a van bound for Pandan or Caticlan and get off in Pandan town. Roughly 2 hours.</span></div></li>
+              <li><div><strong>From San Jose de Buenavista</strong><br><span class="muted">Take a northbound bus to Pandan along the west coast. Roughly 3 to 4 hours.</span></div></li>
+              <li><div><strong>From Pandan town proper</strong><br><span class="muted">Hire a tricycle to Malumpati Cold Spring in Brgy. Guia, about 15 to 20 minutes. Tell the driver “Casa Alma” and we’ll meet you at the gate.</span></div></li>
+            </ol>
+            <p class="small muted mt-16">Travel times are approximate and change with traffic and weather. Call us at <a href="tel:09524704780" id="phone-link">0952 470 4780</a> and we can arrange a tricycle pick-up from Pandan.</p>
+          </div>
+
+          <div class="card" style="overflow:hidden">
+            <div style="position:relative; aspect-ratio: 4 / 3.4; background: var(--sand);">
+              <iframe id="map-frame" title="Map showing Malumpati Cold Spring, Pandan, Antique" style="position:absolute; inset:0; width:100%; height:100%; border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              <noscript><p style="padding:20px">Map needs JavaScript. Search “Malumpati Cold Spring, Pandan” in Google Maps.</p></noscript>
+            </div>
+            <div class="card-pad small muted" style="padding:14px 18px">Map data © Google. If the map doesn’t load, use “Open in Google Maps”.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help -->
+    <section class="section" aria-labelledby="help-title">
+      <div class="container grid grid-2" style="gap:56px; align-items:start;">
+        <div>
+          <span class="eyebrow">Help</span>
+          <h2 id="help-title">How to book</h2>
+          <ol class="steps-list">
+            <li><div><strong>Pick your dates.</strong> Use the search on the home page or the Rooms page. Past dates are blocked and stays are up to 30 nights.</div></li>
+            <li><div><strong>Choose a room.</strong> Each room shows live availability. A room that’s fully booked for any night in your stay can’t be selected.</div></li>
+            <li><div><strong>Enter guest details.</strong> Name, email and a PH mobile number are required. Special requests are optional.</div></li>
+            <li><div><strong>Pay by card.</strong> Use the test card 4242 4242 4242 4242 with any future expiry and any 3-digit CVV.</div></li>
+            <li><div><strong>Get your receipt.</strong> It shows your booking reference, itemised charges and PAID status. Print it or save it as PDF.</div></li>
+            <li><div><strong>Manage it later.</strong> Open <a href="manage.html">My Booking</a> with your reference and email to view your receipt, rebook dates or request a cancellation.</div></li>
+          </ol>
+        </div>
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2>Good to know</h2>
+          <div class="faq">
+            <details><summary>What’s included in the room rate?</summary><p>Air-conditioning, hot and cold shower, towels, Wi-Fi and use of the common areas. The total adds a 5% service charge and 12% VAT, shown before you pay.</p></details>
+            <details><summary>Can I change or cancel after booking?</summary><p>Confirmed bookings are locked. From My Booking you can move your stay to new dates once (same room and length, at least 3 days before check-in), or request a cancellation. What happens next depends on how you paid. <strong>Paid in full:</strong> refund minus a fee of 10% (7+ days before check-in), 25% (3–6 days) or 50% (under 3 days). <strong>Card guarantee:</strong> free until 48 hours before check-in; later cancellations and no-shows are charged 1 night or 50% of the stay, whichever is lower. <strong>30% deposit:</strong> refunded in full until 48 hours before check-in, forfeited after that or for no-shows.</p></details>
+            <details><summary>How can I pay?</summary><p>Choose one of three options at checkout. <strong>Pay in full now</strong> by card, GCash or Maya. <strong>Pay on site with a card guarantee</strong>: ₱0 today, your card holds the room and you pay at check-in. <strong>Pay on site with a 30% deposit</strong>: pay 30% now by card, GCash, Maya or bank transfer, and the other 70% at check-in. At the front desk we accept cash, card, GCash, Maya and bank transfer.</p><div class="pay-strip mt-8" id="faq-pay"></div></details>
+            <details><summary>Can other guests see my booking?</summary><p>No. Guests only see which rooms are free. Your booking and receipt open only with your reference and the email you booked with.</p></details>
+            <details><summary>How many people fit in each room?</summary><p>Standard and Deluxe sleep 2, the Family Room sleeps 4 and the Barkada Room sleeps 6.</p></details>
+            <details><summary>Do you accept walk-ins?</summary><p>Yes, when a room is free. Our front desk books walk-ins in the same system, so online availability is always up to date.</p></details>
+            <details><summary>What activities are there, and can I book them online?</summary><p>Human Drone Pictorial, Monkey Bridge, Blue Lagoon Trekking and Water Tubing. They can't be booked online: activities are paid on site only, first come first served. See them on the <a href="index.html#activities">home page</a>.</p></details>
+            <details><summary>Is the entrance fee to the spring included?</summary><p>No. Malumpati’s entrance and cottage fees are paid separately at the spring’s gate.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prototype notes -->
+    <section class="section-sm" aria-labelledby="proto-title">
+      <div class="container">
+        <div class="card card-pad">
+          <div class="flex between items-center wrap gap-12 mb-16">
+            <h2 id="proto-title" class="h3 mb-0" style="font-size:1.4rem">About this prototype</h2>
+            <span class="demo-pill"><i data-lucide="flask-conical"></i>Demonstration features</span>
+          </div>
+          <div class="grid grid-3">
+            <div><h3 style="font-size:1rem">What’s simulated</h3><p class="small muted mb-0">Card payments (no money moves), confirmation emails, and the staff login. Availability is checked against bookings saved in this browser only.</p></div>
+            <div><h3 style="font-size:1rem">Where data lives</h3><p class="small muted mb-0">Bookings are stored in your browser’s localStorage, so they survive a refresh but not a different browser or device. The site starts with no bookings.</p></div>
+            <div><h3 style="font-size:1rem">Credits</h3><p class="small muted mb-0">All photos (including the old photos on the History page) and logo: Casa Alma. Icons: Lucide (ISC licence). Fonts: Playfair Display and Inter via Google Fonts. Guest names are fictional.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/pages/about.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Booking | Casa Alma - Malumpati Cold Spring</title>
+  <link rel="icon" href="assets/images/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header" data-page="manage.html"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">My booking</span>
+        <h1>Find your booking</h1>
+        <p class="lead mb-0">Enter your booking reference and the email you booked with. You’ll only ever see your own booking.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container" style="max-width: 860px;">
+        <form class="card card-pad" id="lookup-form" novalidate aria-label="Look up a booking">
+          <div class="form-row">
+            <div class="field">
+              <label class="label" for="m-ref">Booking reference <span class="req">*</span></label>
+              <input class="input" id="m-ref" placeholder="CA-261201-ABCDE" autocomplete="off" style="text-transform:uppercase">
+            </div>
+            <div class="field">
+              <label class="label" for="m-email">Email used for booking <span class="req">*</span></label>
+              <input class="input" id="m-email" type="email" placeholder="you@example.com" autocomplete="email">
+            </div>
+          </div>
+          <div class="flex between items-center wrap gap-12">
+            <span class="small muted">Your reference is on your receipt, e.g. CA-261201-ABCDE.</span>
+            <button class="btn btn-primary" type="submit"><i data-lucide="search"></i>Find booking</button>
+          </div>
+        </form>
+
+        <div id="result" class="mt-24" aria-live="polite"></div>
+
+        <section class="card card-pad mt-24" aria-labelledby="policy-title">
+          <h2 id="policy-title" class="h3" style="font-size:1.25rem">Changes & cancellation policy</h2>
+          <div class="grid grid-2" style="gap:28px">
+            <div class="small">
+              <p><strong>Before you pay</strong>, you can change or remove your room and dates freely in the booking form.</p>
+              <p><strong>After you confirm</strong> (paid in full, card guarantee or 30% deposit), your booking is locked. You can:</p>
+              <ul style="padding-left:18px; margin:0 0 12px">
+                <li>Rebook to new dates once (same room type and length of stay, no extra cost) up to 3 days before check-in, if the room is free.</li>
+                <li>Request a cancellation. Our team reviews it. The terms depend on how you paid (see the tables): paid-in-full bookings are refunded minus a 10–50% fee; card guarantees and deposits are free to cancel until 48 hours before check-in.</li>
+              </ul>
+              <p class="muted mb-0">Refunds and card charges are simulated in this prototype. Check-in is at 2:00 PM, so the 48-hour cut-off is 2:00 PM two days before arrival.</p>
+            </div>
+            <div id="policy"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/pages/manage.js"></script>
+</body>
+</html>

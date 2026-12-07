@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Your Stay | Casa Alma - Malumpati Cold Spring</title>
+  <link rel="icon" href="assets/images/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header" data-page="book.html"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">Online booking</span>
+        <h1>Book your stay</h1>
+        <p class="lead mb-0">Three short steps. Your official receipt is generated the moment payment goes through.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <ol class="stepper" id="stepper" aria-label="Booking steps">
+          <li data-step="1"><span class="num">1</span>Dates & room</li>
+          <li data-step="2"><span class="num">2</span>Guest details</li>
+          <li data-step="3"><span class="num">3</span>Payment</li>
+        </ol>
+
+        <div class="book-layout">
+          <div>
+            <!-- STEP 1 -->
+            <form class="card step-panel" id="step-1" novalidate aria-labelledby="s1-title">
+              <h2 id="s1-title" class="h3" style="font-size:1.5rem">When are you staying?</h2>
+              <div class="form-row-3">
+                <div class="field">
+                  <label class="label" for="b-in">Check-in <span class="req">*</span></label>
+                  <input class="input" type="date" id="b-in" required>
+                </div>
+                <div class="field">
+                  <label class="label" for="b-out">Check-out <span class="req">*</span></label>
+                  <input class="input" type="date" id="b-out" required>
+                </div>
+                <div class="field">
+                  <label class="label" for="b-guests">Guests <span class="req">*</span></label>
+                  <select class="select" id="b-guests"></select>
+                </div>
+              </div>
+              <hr class="divider">
+              <fieldset style="border:0; padding:0; margin:0;">
+                <legend class="label" id="room-legend">Choose a room <span class="req">*</span></legend>
+                <div class="room-options" id="room-options" role="radiogroup" aria-labelledby="room-legend"></div>
+                <div id="room-error" class="field" style="margin:0"><input type="hidden" id="b-room"></div>
+              </fieldset>
+              <div class="step-actions">
+                <a class="btn btn-ghost" href="rooms.html"><i data-lucide="arrow-left"></i>Back to rooms</a>
+                <button class="btn btn-primary" type="submit">Continue to guest details <i data-lucide="arrow-right"></i></button>
+              </div>
+            </form>
+
+            <!-- STEP 2 -->
+            <form class="card step-panel hidden" id="step-2" novalidate aria-labelledby="s2-title">
+              <h2 id="s2-title" class="h3" style="font-size:1.5rem">Who’s checking in?</h2>
+              <p class="muted small">We’ll put this name on your receipt. Fields marked <span style="color:var(--danger)">*</span> are required.</p>
+              <div class="field">
+                <label class="label" for="g-name">Full name <span class="req">*</span></label>
+                <input class="input" id="g-name" autocomplete="name" maxlength="80" placeholder="e.g. Juana Dela Cruz">
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label class="label" for="g-email">Email <span class="req">*</span></label>
+                  <input class="input" id="g-email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
+                </div>
+                <div class="field">
+                  <label class="label" for="g-phone">Mobile number <span class="req">*</span></label>
+                  <input class="input" id="g-phone" type="tel" autocomplete="tel" maxlength="16" placeholder="0917 123 4567">
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="g-requests">Special requests <span class="muted" style="text-transform:none; letter-spacing:0">(optional)</span></label>
+                <textarea class="textarea" id="g-requests" maxlength="300" placeholder="Arrival time, extra pillows, celebrations…"></textarea>
+                <div class="field-hint"><span id="req-count">0</span>/300 characters</div>
+              </div>
+              <div class="field">
+                <label class="flex gap-8" style="align-items:flex-start; cursor:pointer;">
+                  <input type="checkbox" id="g-terms" style="margin-top:4px; accent-color: var(--accent);">
+                  <span class="small">I agree to the house rules (check-in from <span class="ci-time"></span>, check-out by <span class="co-time"></span>, no smoking inside rooms) and understand that confirmed bookings can’t be edited and cancellations may carry a fee per the <a href="manage.html#policy-title" target="_blank" rel="noopener">cancellation policy</a>.</span>
+                </label>
+              </div>
+              <div class="step-actions">
+                <button class="btn btn-ghost" type="button" data-back="1"><i data-lucide="arrow-left"></i>Back</button>
+                <button class="btn btn-primary" type="submit">Continue to payment <i data-lucide="arrow-right"></i></button>
+              </div>
+            </form>
+
+            <!-- STEP 3 -->
+            <form class="card step-panel hidden" id="step-3" novalidate aria-labelledby="s3-title" autocomplete="off">
+              <div class="notice notice-info mb-16" role="note"><i data-lucide="lock"></i><div>Last chance to change your room or dates. Once you confirm, the booking is locked.</div></div>
+              <div class="secure-head">
+                <h2 id="s3-title" class="h3 mb-0" style="font-size:1.5rem">Payment</h2>
+                <span class="badge badge-ok"><i data-lucide="lock"></i>Secure checkout</span>
+              </div>
+              <div class="plan-options" role="radiogroup" aria-label="How would you like to pay?">
+                <label class="plan"><input type="radio" name="plan" value="full" checked>
+                  <span class="plan-body"><span class="plan-top"><strong>Pay in full now</strong><span class="plan-amt" id="amt-full"></span></span>
+                  <small class="desc">Pay the whole stay online by card, GCash or Maya. Your receipt is marked PAID IN FULL.</small></span></label>
+                <label class="plan"><input type="radio" name="plan" value="guarantee">
+                  <span class="plan-body"><span class="plan-top"><strong>Pay on site · Card guarantee</strong><span class="plan-amt" id="amt-guarantee"></span></span>
+                  <span class="plan-tag">Best for cardholders and international guests</span>
+                  <small class="desc">₱0.00 today. Your card holds the room and the full balance is paid when you check in.</small></span></label>
+                <label class="plan"><input type="radio" name="plan" value="deposit">
+                  <span class="plan-body"><span class="plan-top"><strong>Pay on site · 30% reservation deposit</strong><span class="plan-amt" id="amt-deposit"></span></span>
+                  <span class="plan-tag">Best for e-wallet, bank transfer and non-card guests</span>
+                  <small class="desc">Pay 30% now by card, GCash, Maya or bank transfer. The other 70% is due on site at check-in.</small></span></label>
+              </div>
+
+              <div class="plan-split" id="plan-split" aria-live="polite"></div>
+
+              <div class="field method-chips" id="method-field">
+                <span class="label" id="method-label">Pay with <span class="req">*</span></span>
+                <div id="method-options"></div>
+              </div>
+
+              <div id="ref-panel" class="hidden">
+                <div class="ref-box" id="ref-instructions"></div>
+                <div class="field">
+                  <label class="label" for="p-ref">Reference number <span class="req">*</span></label>
+                  <div class="flex gap-8 wrap">
+                    <input class="input" id="p-ref" maxlength="24" placeholder="e.g. 7012345678901" style="flex:1; min-width: 180px" autocomplete="off">
+                    <button type="button" class="btn btn-ghost" id="sim-pay"><i data-lucide="smartphone"></i>Simulate payment</button>
+                  </div>
+                  <span class="field-hint">Enter the reference from your GCash, Maya or bank receipt (6 to 24 letters or numbers). In this prototype, “Simulate payment” fills one in.</span>
+                </div>
+              </div>
+
+              <div id="card-panel">
+              <div class="notice notice-warn mb-16" role="note">
+                <i data-lucide="flask-conical"></i>
+                <div><strong>Simulated payment.</strong> No money is charged. Your full card number is never stored: only a simulated processor token and the last 4 digits are kept. Use the test card <button type="button" class="btn btn-ghost btn-sm" id="fill-test" style="margin-left:4px">4242 4242 4242 4242</button> with any future expiry and any 3-digit CVV.</div>
+              </div>
+
+              <div class="card-preview" aria-hidden="true">
+                <div class="flex between items-center"><span class="chip"></span><span id="cp-brand" style="font-weight:700; letter-spacing:.1em">CARD</span></div>
+                <div class="num" id="cp-num">•••• •••• •••• ••••</div>
+                <div class="row"><span id="cp-name">CARDHOLDER NAME</span><span id="cp-exp">MM/YY</span></div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="c-name">Cardholder name <span class="req">*</span></label>
+                <input class="input" id="c-name" autocomplete="cc-name" maxlength="60" placeholder="Name as shown on card">
+              </div>
+              <div class="field">
+                <label class="label" for="c-number">Card number <span class="req">*</span></label>
+                <div class="input-icon">
+                  <i data-lucide="credit-card"></i>
+                  <input class="input" id="c-number" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="1234 5678 9012 3456">
+                  <span class="card-brand" id="c-brand"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label class="label" for="c-exp">Expiry (MM/YY) <span class="req">*</span></label>
+                  <input class="input" id="c-exp" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY">
+                </div>
+                <div class="field">
+                  <label class="label" for="c-cvv">CVV <span class="req">*</span></label>
+                  <div class="input-icon">
+                    <i data-lucide="shield-check"></i>
+                    <input class="input" id="c-cvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123" type="password">
+                  </div>
+                </div>
+              </div>
+              </div>
+              <label class="policy-check hidden" id="ack-guarantee-wrap"><input type="checkbox" id="ack-guarantee">
+                <span><strong>No charge today.</strong> I agree that my card will be charged a 1-night (or 50%) penalty fee if I cancel within 48 hours of check-in or fail to arrive.</span></label>
+              <label class="policy-check hidden" id="ack-deposit-wrap"><input type="checkbox" id="ack-deposit">
+                <span>I agree to the deposit terms: my 30% deposit is <strong>refundable if I cancel at least 48 hours before check-in</strong> (by <span class="deadline-text">the deadline</span>) and <strong>forfeited</strong> for later cancellations or no-shows.</span></label>
+              <p class="small muted mt-16 mb-0" id="full-terms">Paid in full: rebook once, or cancel with a 10% to 50% fee depending on notice. <a href="manage.html#policy-title">Policy</a></p>
+              <div class="step-actions">
+                <button class="btn btn-ghost" type="button" data-back="2"><i data-lucide="arrow-left"></i>Back</button>
+                <button class="btn btn-accent" type="submit" id="pay-btn"><i data-lucide="lock"></i><span>Pay now</span></button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Summary -->
+          <aside class="card summary" aria-labelledby="sum-title">
+            <img class="summary-img" id="sum-img" src="assets/images/rooms/lavender-1-sm.jpg" alt="">
+            <div class="summary-body">
+              <span class="eyebrow">Your stay</span>
+              <div class="flex between items-center gap-8" style="align-items:flex-start">
+                <h3 id="sum-title">Select a room</h3>
+                <div class="flex gap-8 hidden" id="sum-edit">
+                  <button type="button" class="icon-btn" id="sum-change" aria-label="Change room or dates" title="Change"><i data-lucide="pencil"></i></button>
+                  <button type="button" class="icon-btn" id="sum-remove" aria-label="Remove room selection" title="Remove"><i data-lucide="trash-2"></i></button>
+                </div>
+              </div>
+              <p class="small muted" id="sum-dates">Choose your dates to see the total.</p>
+              <ul class="line-items" id="sum-lines"></ul>
+              <p class="small muted mt-16 mb-0"><i data-lucide="info"></i> You can change or remove your room until you pay. After payment the booking is locked: rebook once or request a cancellation. Cancellation terms depend on how you pay. <a href="manage.html#policy-title">Policy</a></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/pages/book.js"></script>
+</body>
+</html>

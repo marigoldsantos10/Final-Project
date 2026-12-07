@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casa Alma - Malumpati Cold Spring</title>
+  <meta name="description" content="Casa Alma: five quiet rooms by Malumpati Cold Spring. Check availability and book online.">
+  <link rel="icon" href="assets/images/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/preloader/casa-alma-logo-round.webp">
+  <link rel="stylesheet" href="assets/preloader/preloader.css">
+  <noscript><style>.ca-preloader{display:none}</style></noscript>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Logo preloader (home page only) -->
+  <div class="ca-preloader" id="ca-preloader" role="status" aria-live="polite" aria-busy="true" data-min-duration="800">
+    <div class="ca-preloader__inner">
+      <div class="ca-preloader__stage">
+        <span class="ca-preloader__track"></span>
+        <span class="ca-preloader__arc"></span>
+        <span class="ca-preloader__bead"></span>
+        <img class="ca-preloader__logo" src="assets/preloader/casa-alma-logo-round.webp" alt="" width="240" height="240" decoding="async" fetchpriority="high">
+      </div>
+      <p class="ca-preloader__label">Casa Alma<span class="sr-only"> is loading</span></p>
+      <span class="ca-preloader__line" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div id="site-header" data-page="index.html"></div>
+
+  <main id="main">
+    <!-- Hero + quick search -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-img" id="hero-img" src="assets/images/place/malumpati-aerial.jpg" alt="Aerial view of Malumpati Cold Spring: a turquoise spring-fed pool framed by dense green forest" fetchpriority="high">
+      <div class="container">
+        <span class="eyebrow">Malumpati Cold Spring · Pandan, Antique</span>
+        <h1 id="hero-title">Slow mornings, cool spring water, <em>a room that feels like yours.</em></h1>
+        <p class="lead">Five quiet rooms a short walk from the spring. Pick your dates and we’ll show you what’s open.</p>
+
+        <form class="search-bar" id="search-form" novalidate aria-label="Check availability">
+          <div class="field">
+            <label class="label" for="s-in">Check-in</label>
+            <input class="input" type="date" id="s-in" name="in" required>
+          </div>
+          <div class="field">
+            <label class="label" for="s-out">Check-out</label>
+            <input class="input" type="date" id="s-out" name="out" required>
+          </div>
+          <div class="field">
+            <label class="label" for="s-guests">Guests</label>
+            <select class="select" id="s-guests" name="guests"></select>
+          </div>
+          <button class="btn btn-primary" type="submit"><i data-lucide="search"></i>Check availability</button>
+        </form>
+        <p class="search-error" id="search-error" role="alert"></p>
+      </div>
+    </section>
+    <div class="wave-rule" aria-hidden="true"></div>
+
+    <!-- Highlights -->
+    <section class="section" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Why guests come back</span>
+          <h2 id="why-title">Small on purpose</h2>
+          <p class="lead">With only five rooms, the spring never feels crowded and our team knows every guest by name.</p>
+        </div>
+        <div class="highlights">
+          <article class="card highlight"><div class="ico"><i data-lucide="waves"></i></div><h3>Steps from the spring</h3><p>Walk to the clear, cold waters of Malumpati for an early swim before the day-trippers arrive.</p></article>
+          <article class="card highlight"><div class="ico"><i data-lucide="bed-double"></i></div><h3>Five rooms only</h3><p>Standard, Deluxe, Family and Barkada rooms, each air-conditioned with its own hot shower.</p></article>
+          <article class="card highlight"><div class="ico"><i data-lucide="receipt-text"></i></div><h3>Instant confirmation</h3><p>Book online, pay by card and get your official receipt with a booking reference right away.</p></article>
+          <article class="card highlight"><div class="ico"><i data-lucide="heart-handshake"></i></div><h3>Family-run welcome</h3><p>Local tips, early check-in when we can and a front desk that picks up the phone.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hidden gem showcase -->
+    <section class="gem" aria-labelledby="gem-title">
+      <div class="container gem-grid">
+        <figure class="gem-media">
+          <img src="assets/images/place/malumpati-aerial.jpg" alt="Malumpati Cold Spring seen from above, with a footbridge across clear turquoise water" loading="lazy">
+          <figcaption><i data-lucide="map-pin"></i>Malumpati Cold Spring, Brgy. Guia, Pandan</figcaption>
+        </figure>
+        <div class="gem-copy">
+          <span class="eyebrow">The hidden gem of Antique</span>
+          <h2 id="gem-title">Turquoise water under an old forest canopy</h2>
+          <p>Tucked into the hills of Pandan, Malumpati is a spring-fed pool so clear you can count the stones on the bottom. The water stays cold even at noon, the trees keep the air cool, and mornings are quiet enough to hear the river.</p>
+          <ul class="gem-points">
+            <li><i data-lucide="droplets"></i><div><strong>Crystal-clear spring water</strong><span>Cold, clean and fed straight from the mountain.</span></div></li>
+            <li><i data-lucide="trees"></i><div><strong>Forest all around</strong><span>Shade, birdsong and fresh air from dawn to dusk.</span></div></li>
+            <li><i data-lucide="footprints"></i><div><strong>Steps from your room</strong><span>Swim before the day-trippers arrive.</span></div></li>
+          </ul>
+          <div class="flex gap-12 wrap">
+            <a class="btn btn-accent" href="rooms.html"><i data-lucide="bed-double"></i>See the rooms</a>
+            <a class="btn btn-light" href="about.html#directions"><i data-lucide="navigation"></i>How to get here</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activities -->
+    <section class="section" id="activities" aria-labelledby="act-title">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Things to do</span>
+          <h2 id="act-title">Activities at Malumpati</h2>
+          <p class="lead">Make a day of it with the local guides at the spring.</p>
+        </div>
+        <div class="activity-grid" id="activity-grid"></div>
+        <div class="notice notice-info act-note mt-24" role="note">
+          <i data-lucide="info"></i>
+          <div><strong>Paid on site only, first come first served.</strong> Activities can't be booked or paid online. Sign up and pay at the activity area on the day, while slots last.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Room preview -->
+    <section class="section" style="background: var(--surface); border-block: 1px solid var(--line);" aria-labelledby="rooms-title">
+      <div class="container">
+        <div class="flex between items-center wrap gap-16" style="margin-bottom: 32px;">
+          <div class="section-head mb-0">
+            <span class="eyebrow">Stay with us</span>
+            <h2 id="rooms-title" class="mb-0">Four ways to stay</h2>
+          </div>
+          <a class="btn btn-ghost" href="rooms.html">See all rooms & availability <i data-lucide="arrow-right"></i></a>
+        </div>
+        <div class="room-grid compact" id="room-preview"></div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section" aria-labelledby="story-title">
+      <div class="container split">
+        <div class="split-media">
+          <img src="assets/images/main-check-in.jpg" alt="Bright guest room with two double beds, fresh white linen, folded towels and air-conditioning" loading="lazy">
+          <div class="card float-card">
+            <div class="eyebrow mb-0">Check-in</div>
+            <div class="h3" style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--ink);" id="checkin-time">2:00 PM</div>
+            <div class="small muted">Check-out until <span id="checkout-time">12:00 NN</span></div>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow">Our story</span>
+          <h2 id="story-title">A guesthouse built around the spring</h2>
+          <p class="lead">Casa Alma started as a family getaway for the workers of Chase Grocery Stores, back when only locals knew Malumpati. Today we’re a family-run guesthouse, so travellers can enjoy the spring the slow way: swim early, nap in the afternoon, and come back to a clean, cool room.</p>
+          <p class="muted">Every room has air-conditioning, a hot-and-cold shower, fresh linen and Wi-Fi. Groups can book the Barkada Room, families the Family Room, and couples will love the Deluxe. <a href="history.html">Read our history</a>.</p>
+          <div class="stat-row">
+            <div><strong>5</strong><span class="muted small">rooms in total</span></div>
+            <div><strong>4</strong><span class="muted small">room types</span></div>
+            <div><strong>2 min</strong><span class="muted small">walk to the spring</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Ready when you are</h2>
+            <p class="mb-0">Book in under two minutes. Your receipt is generated instantly.</p>
+          </div>
+          <div class="flex gap-12 wrap">
+            <a class="btn btn-accent" href="book.html"><i data-lucide="calendar-check"></i>Book a room</a>
+            <a class="btn btn-light" href="manage.html">Find my booking</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="assets/preloader/preloader.js" defer></script>
+</body>
+</html>

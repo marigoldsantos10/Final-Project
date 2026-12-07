@@ -1,0 +1,182 @@
+/* ==========================================================================
+   Casa Alma preloader
+   Full-screen overlay: logo with a gentle "breathing" pulse, a soft halo,
+   and a thin pastel arc that orbits the badge. Pure CSS keyframes.
+   Tweak timing with the custom properties below.
+   ========================================================================== */
+:root {
+  /* Pastel takes on the logo palette (navy #142F4D, aqua #00BBCE, blue #0887BE, silver #CDD1D4) */
+  --ca-pre-bg: #f7f9fa;
+  --ca-pre-wash: #e6f6f8;
+  --ca-pre-aqua: #8fdde6;
+  --ca-pre-blue: #8cc3de;
+  --ca-pre-silver: #e2e6e9;
+  --ca-pre-navy: #3e5673;
+
+  /* Size & timing */
+  --ca-pre-logo: clamp(112px, 22vmin, 156px);
+  --ca-pre-pulse: 2.6s;      /* one breath of the logo */
+  --ca-pre-ring: 1.6s;       /* one orbit of the arc */
+  --ca-pre-fade: 700ms;      /* exit fade */
+  --ca-pre-ease: cubic-bezier(0.22, 1, 0.36, 1); /* exit easing (ease-out-quint) */
+}
+
+html.ca-preloading { overflow: hidden; }
+
+.ca-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60vmax 60vmax at 50% 45%, var(--ca-pre-wash) 0%, transparent 60%),
+    var(--ca-pre-bg);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--ca-pre-fade) var(--ca-pre-ease),
+    visibility 0s linear 0s;
+}
+.ca-preloader[hidden] { display: none; }
+
+.ca-preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  transition:
+    transform var(--ca-pre-fade) var(--ca-pre-ease),
+    filter var(--ca-pre-fade) var(--ca-pre-ease);
+}
+
+/* Stage holds the halo, the rings and the logo */
+.ca-preloader__stage {
+  position: relative;
+  width: calc(var(--ca-pre-logo) + 44px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+/* Soft halo that swells outward and fades, in time with the breath */
+.ca-preloader__stage::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--ca-pre-aqua), transparent);
+  opacity: 0;
+  animation: ca-pre-halo var(--ca-pre-pulse) ease-out infinite;
+}
+
+/* Static hairline track */
+.ca-preloader__track {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--ca-pre-silver);
+}
+
+/* Orbiting arc: a conic gradient masked to a thin ring, with a small bead at its head */
+.ca-preloader__arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 58%, var(--ca-pre-aqua) 82%, var(--ca-pre-blue) 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  animation: ca-pre-spin var(--ca-pre-ring) cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+.ca-preloader__bead {
+  position: absolute;
+  inset: 0;
+  animation: ca-pre-spin var(--ca-pre-ring) cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+.ca-preloader__bead::after {
+  content: "";
+  position: absolute;
+  top: -2.5px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--ca-pre-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ca-pre-blue) 25%, transparent);
+}
+
+/* The badge itself (already round; clip-path keeps any JPG corners hidden too) */
+.ca-preloader__logo {
+  position: relative;
+  width: var(--ca-pre-logo);
+  height: var(--ca-pre-logo);
+  border-radius: 50%;
+  clip-path: circle(50%);
+  object-fit: cover;
+  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--ca-pre-navy) 45%, transparent);
+  animation: ca-pre-breathe var(--ca-pre-pulse) ease-in-out infinite;
+  will-change: transform;
+}
+
+.ca-preloader__label {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ca-pre-navy);
+  opacity: 0;
+  animation: ca-pre-rise 900ms var(--ca-pre-ease) 250ms forwards;
+}
+
+/* Thin shimmer line under the label */
+.ca-preloader__line {
+  width: 64px;
+  height: 2px;
+  margin-top: -16px;
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, transparent, var(--ca-pre-aqua), var(--ca-pre-blue), transparent) 0 0 / 50% 100% no-repeat,
+    var(--ca-pre-silver);
+  animation: ca-pre-shimmer var(--ca-pre-ring) ease-in-out infinite;
+}
+
+/* Exit state */
+.ca-preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--ca-pre-fade) var(--ca-pre-ease),
+    visibility 0s linear var(--ca-pre-fade);
+}
+.ca-preloader.is-hidden .ca-preloader__inner {
+  transform: scale(1.06);
+  filter: blur(2px);
+}
+
+@keyframes ca-pre-spin    { to { transform: rotate(360deg); } }
+@keyframes ca-pre-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+@keyframes ca-pre-halo    { 0% { transform: scale(0.85); opacity: 0.55; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes ca-pre-rise    { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ca-pre-shimmer { 0% { background-position: -100% 0, 0 0; } 100% { background-position: 200% 0, 0 0; } }
+
+/* Reduced motion: no spinning, pulsing or scaling. A still ring and a short opacity fade only.
+   (html.ca-reduce-motion lets you force this mode for testing.) */
+@media (prefers-reduced-motion: reduce) {
+  .ca-preloader { --ca-pre-fade: 250ms; }
+  .ca-preloader *, .ca-preloader *::before, .ca-preloader *::after { animation: none !important; }
+  .ca-preloader__stage::before { opacity: 0.25; transform: scale(1.1); }
+  .ca-preloader__arc { transform: rotate(-40deg); }
+  .ca-preloader__bead { transform: rotate(-40deg); }
+  .ca-preloader__label { opacity: 1; }
+  .ca-preloader.is-hidden .ca-preloader__inner { transform: none; filter: none; }
+}
+html.ca-reduce-motion .ca-preloader { --ca-pre-fade: 250ms; }
+html.ca-reduce-motion .ca-preloader *, html.ca-reduce-motion .ca-preloader *::before, html.ca-reduce-motion .ca-preloader *::after { animation: none !important; }
+html.ca-reduce-motion .ca-preloader__stage::before { opacity: 0.25; transform: scale(1.1); }
+html.ca-reduce-motion .ca-preloader__arc,
+html.ca-reduce-motion .ca-preloader__bead { transform: rotate(-40deg); }
+html.ca-reduce-motion .ca-preloader__label { opacity: 1; }
+html.ca-reduce-motion .ca-preloader.is-hidden .ca-preloader__inner { transform: none; filter: none; }

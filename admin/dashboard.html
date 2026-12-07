@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Staff Dashboard | Casa Alma - Malumpati Cold Spring</title>
+  <link rel="icon" href="../assets/images/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="admin-top">
+      <div class="container">
+        <a class="brand" href="dashboard.html">
+          <img src="../assets/images/brand/logo.jpg" alt="" width="36" height="36">
+          <span class="brand-text"><span class="brand-name">Casa Alma</span><span class="brand-dash" aria-hidden="true"> - </span><span class="brand-place">Malumpati Cold Spring</span><span class="brand-sub">Staff portal</span></span>
+        </a>
+        <div class="admin-user">
+          <a class="btn btn-light btn-sm" href="../index.html" target="_blank" rel="noopener"><i data-lucide="external-link"></i><span class="who">View site</span></a>
+          <span class="avatar" id="u-avatar" aria-hidden="true">A</span>
+          <span class="who"><span id="u-name" style="display:block; font-weight:600">—</span><span class="role" id="u-role">—</span></span>
+          <button class="btn btn-light btn-sm" type="button" id="logout"><i data-lucide="log-out"></i><span class="who">Sign out</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="admin-main">
+      <div class="container" style="padding-top: 28px; padding-bottom: 60px;">
+        <div class="flex between items-center wrap gap-12 mb-16">
+          <div>
+            <span class="eyebrow mb-0" id="today-label">Today</span>
+            <h1 style="font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 4px 0 0;">Good day, <span id="u-first">there</span></h1>
+          </div>
+          <div class="flex gap-8 wrap">
+            <button class="btn btn-ghost btn-sm admin-only" type="button" id="export-btn"><i data-lucide="file-json"></i>Export JSON</button>
+            <button class="btn btn-ghost btn-sm admin-only" type="button" id="reset-btn"><i data-lucide="database"></i>Load sample bookings</button>
+            <button class="btn btn-ghost btn-sm admin-only" type="button" id="clear-btn" style="color:var(--danger)"><i data-lucide="trash-2"></i>Clear all bookings</button>
+            <button class="btn btn-primary btn-sm" type="button" id="walkin-btn"><i data-lucide="user-plus"></i>New walk-in</button>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <section class="stat-cards mb-16" id="stats" aria-label="Today at a glance"></section>
+
+        <!-- Revenue overview (admin only) -->
+        <section class="card mb-16 hidden" id="revenue" aria-labelledby="rev-title">
+          <div class="panel-head">
+            <div><h2 id="rev-title">Revenue overview</h2><span class="small muted">Past 12 months, by check-in month. Includes service charge and VAT; cancelled stays count only fees kept.</span></div>
+          </div>
+          <div class="rev-kpis" id="rev-kpis"></div>
+          <div class="rev-chart-wrap">
+            <div class="rev-legend" id="rev-legend"></div>
+            <div class="rev-chart" id="rev-chart"></div>
+            <div class="rev-tip hidden" id="rev-tip" role="status"></div>
+          </div>
+          <details class="rev-table"><summary>View as table</summary><div class="table-wrap"><table class="data"><thead><tr><th>Month</th><th class="num">Stays</th><th class="num">Revenue</th><th>Source</th></tr></thead><tbody id="rev-tbody"></tbody></table></div></details>
+        </section>
+
+        <!-- Cancellation requests (shown only when there are some) -->
+        <section class="card mb-16 hidden requests" id="requests" aria-label="Cancellation requests"></section>
+
+        <!-- Today's agenda -->
+        <section class="card mb-16" aria-labelledby="agenda-title">
+          <div class="panel-head"><div><h2 id="agenda-title">Today at Casa Alma</h2><span class="small muted">Who’s arriving, staying and leaving. Tap a name for details.</span></div></div>
+          <div class="agenda" id="agenda"></div>
+        </section>
+
+        <!-- Calendar -->
+        <section class="card mb-16" aria-labelledby="cal-title" style="overflow:hidden">
+          <div class="panel-head">
+            <div>
+              <h2 id="cal-title">Room calendar</h2>
+              <span class="small muted" id="cal-range">—</span>
+            </div>
+            <div class="flex gap-8 wrap items-center">
+              <div class="seg" role="group" aria-label="Calendar range">
+                <button type="button" data-view="week" aria-pressed="false">Week</button>
+                <button type="button" data-view="2w" aria-pressed="true">2 weeks</button>
+                <button type="button" data-view="month" aria-pressed="false">Month</button>
+              </div>
+              <button class="icon-btn" type="button" id="cal-prev" aria-label="Previous period"><i data-lucide="chevron-left"></i></button>
+              <button class="btn btn-ghost btn-sm" type="button" id="cal-today">Today</button>
+              <button class="icon-btn" type="button" id="cal-next" aria-label="Next period"><i data-lucide="chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="timeline-scroll" tabindex="0" aria-label="Room calendar, scroll sideways for more dates">
+            <div class="timeline" id="timeline"></div>
+          </div>
+          <div class="legend">
+            <span><i style="background: var(--st-confirmed)"></i>Confirmed</span>
+            <span><i style="background: var(--st-checked-in)"></i>Checked-in</span>
+            <span><i style="background: var(--st-checked-out)"></i>Checked-out</span>
+            <span><i class="legend-pending"></i>Cancellation requested</span>
+            <span class="legend-pay"><span class="tl-pay tone-ok">PAID IN FULL</span><span class="tl-pay tone-info">DEPOSIT PAID (70% DUE)</span><span class="tl-pay tone-warn">CARD GUARANTEED (100% DUE)</span></span>
+            <span><i style="background: var(--accent-soft); border:1px solid var(--line)"></i>Today</span>
+            <span class="muted">Click a booking for details, or an empty future day to add a walk-in.</span>
+          </div>
+        </section>
+
+        <!-- Bookings table -->
+        <section class="card" aria-labelledby="tbl-title" style="overflow:hidden">
+          <div class="panel-head">
+            <div><h2 id="tbl-title">Bookings</h2><span class="small muted">Search, filter and manage reservations.</span></div>
+          </div>
+          <div class="table-tools">
+            <div class="field mb-0 search">
+              <label class="sr-only" for="t-search">Search bookings</label>
+              <div class="input-icon"><i data-lucide="search"></i><input class="input" id="t-search" type="search" placeholder="Search name, reference, email or phone"></div>
+            </div>
+            <div class="field mb-0">
+              <label class="sr-only" for="t-status">Status</label>
+              <select class="select" id="t-status">
+                <option value="all">All statuses</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="checked-in">Checked-in</option>
+                <option value="checked-out">Checked-out</option>
+                <option value="cancelled">Cancelled</option>
+                <option value="requested">Cancellation requested</option>
+              </select>
+            </div>
+            <div class="field mb-0">
+              <label class="sr-only" for="t-room">Room</label>
+              <select class="select" id="t-room"><option value="all">All rooms</option></select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data" aria-describedby="tbl-title">
+              <thead>
+                <tr>
+                  <th scope="col">Reference</th>
+                  <th scope="col">Guest</th>
+                  <th scope="col">Room</th>
+                  <th scope="col"><button type="button" id="sort-checkin">Stay <i data-lucide="arrow-up-down"></i></button></th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Source</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="t-body"></tbody>
+            </table>
+          </div>
+          <div class="pager"><span id="t-count">—</span><span>Data is saved in this browser (localStorage).</span></div>
+        </section>
+
+        <!-- Team & access (admin only) -->
+        <section class="card mt-24 hidden" id="rates" aria-labelledby="rates-title" style="overflow:hidden">
+          <div class="panel-head">
+            <div><h2 id="rates-title">Rates &amp; pricing</h2><span class="small muted">Change nightly rates or add seasonal prices. New bookings use them right away. Existing bookings keep the price they were booked at.</span></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data" style="min-width:880px">
+              <thead><tr><th scope="col">Room type</th><th scope="col" class="num">Default base</th><th scope="col">Current base rate</th><th scope="col">Quick adjust</th><th scope="col">Tonight</th></tr></thead>
+              <tbody id="rates-body"></tbody>
+            </table>
+          </div>
+          <div class="grid grid-2 card-pad" style="gap:28px; border-top:1px solid var(--line)">
+            <div>
+              <h3 class="h3" style="font-size:1.1rem">Seasonal &amp; high-demand pricing</h3>
+              <form id="rule-form" novalidate>
+                <div class="field"><label class="label" for="rl-name">Season name <span class="req">*</span></label><input class="input" id="rl-name" maxlength="60" placeholder="e.g. Peak Holiday Season, Holy Week Surge, Rainy Season Promo"></div>
+                <div class="form-row">
+                  <div class="field"><label class="label" for="rl-start">First night <span class="req">*</span></label><input class="input" type="date" id="rl-start"></div>
+                  <div class="field"><label class="label" for="rl-end">Last night <span class="req">*</span></label><input class="input" type="date" id="rl-end"></div>
+                </div>
+                <div class="form-row">
+                  <div class="field"><label class="label" for="rl-type">Room type</label><select class="select" id="rl-type"></select></div>
+                  <div class="field"><label class="label" for="rl-mode">Price as</label><select class="select" id="rl-mode"><option value="percent">% of base rate</option><option value="fixed">Fixed nightly rate</option></select></div>
+                </div>
+                <div class="form-row">
+                  <div class="field"><label class="label" for="rl-value" id="rl-value-label">Change (%) <span class="req">*</span></label><input class="input" type="number" id="rl-value" step="1" placeholder="e.g. 20 or -15"></div>
+                  <div class="field"><label class="label" for="rl-tag">Guest tag</label><select class="select" id="rl-tag"><option value="auto">Automatic (Peak / Promo)</option><option>Peak Season Rate</option><option>Holiday Rate</option><option>Promo Rate</option></select></div>
+                </div>
+                <button class="btn btn-primary" type="submit"><i data-lucide="calendar-plus"></i>Add season</button>
+              </form>
+            </div>
+            <div>
+              <h3 class="h3" style="font-size:1.1rem">Seasons</h3>
+              <div id="rules-list"></div>
+              <p class="small muted mt-16 mb-0">If seasons overlap, the newest one wins for those nights.</p>
+            </div>
+          </div>
+          <div class="card-pad" style="border-top:1px solid var(--line)">
+            <h3 class="h3" style="font-size:1.1rem">Rate change log</h3>
+            <div class="table-wrap"><table class="data" style="min-width:620px"><thead><tr><th scope="col">When</th><th scope="col">Room</th><th scope="col">Change</th><th scope="col">By</th></tr></thead><tbody id="rate-log"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="card mt-24 hidden" id="team" aria-labelledby="team-title" style="overflow:hidden">
+          <div class="panel-head">
+            <div><h2 id="team-title">Team & access</h2><span class="small muted">Add or delete admin and staff accounts. Each person gets their own username and password.</span></div>
+            <button class="btn btn-primary btn-sm" type="button" id="add-user-btn"><i data-lucide="user-plus"></i>Add team member</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data" style="min-width:680px">
+              <thead><tr><th scope="col">Name</th><th scope="col">Username</th><th scope="col">Role</th><th scope="col">Added</th><th scope="col" style="text-align:right">Actions</th></tr></thead>
+              <tbody id="team-body"></tbody>
+            </table>
+          </div>
+          <div class="flex between items-center wrap gap-8" id="team-tools" style="padding:12px 20px; border-top:1px solid var(--line)"></div>
+        </section>
+
+        <section class="card mt-24 hidden" id="media" aria-labelledby="media-title" style="overflow:hidden">
+          <div class="panel-head">
+            <div><h2 id="media-title">Photos &amp; gallery</h2><span class="small muted">Admin only. Upload, replace or delete gallery and room photos. Uploads are resized and saved in this browser.</span></div>
+            <div class="chips mb-0" role="group" aria-label="Photo section">
+              <button type="button" class="chip-btn" data-mtab="gallery" aria-pressed="true">Gallery</button>
+              <button type="button" class="chip-btn" data-mtab="rooms" aria-pressed="false">Room photos</button>
+            </div>
+          </div>
+          <div class="card-pad" id="media-body"></div>
+          <div class="flex between items-center wrap gap-12" id="media-usage" style="padding:12px 20px; border-top:1px solid var(--line)"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/vendor/lucide.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/seed.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/pages/dashboard.js"></script>
+</body>
+</html>
